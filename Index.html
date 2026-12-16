@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a6532e">
+  <meta name="description" content="Evi Sudoku! Exercícios para a mente.">
+  <title>Evi Sudoku!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="autumn">
+
+<header class="topo">
+  <h1>Evi Sudoku!</h1>
+  <p>Exercícios para a mente.</p>
+</header>
+
+<main>
+  <section id="home" class="screen active">
+    <h2>Bem-vindo ao Evi Sudoku!</h2>
+    <p>Escolha seu desafio e exercite sua mente.</p>
+
+    <div class="menu">
+      <button id="playBtn" class="primary">Jogar</button>
+      <button id="themesBtn">Temas</button>
+      <button id="settingsBtn">Configurações</button>
+      <button id="musicBtn">Minha música</button>
+      <button id="achievementsBtn">Conquistas</button>
+    </div>
+
+    <div class="panel">
+      <h3>Seu progresso</h3>
+      <p id="progressText">0 de 400 fases concluídas</p>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="pointsText">0 pontos</p>
+    </div>
+  </section>
+
+  <section id="difficulty" class="screen">
+    <h2>Escolha o modo</h2>
+    <button class="mode-choice" data-mode="classic">Sudoku clássico</button>
+    <button class="mode-choice" data-mode="math">Sudoku matemático</button>
+
+    <div id="difficultyChoices" hidden>
+      <h3>Escolha a dificuldade</h3>
+      <button class="difficulty" data-difficulty="easy">Fácil</button>
+      <button class="difficulty" data-difficulty="medium">Médio</button>
+      <button class="difficulty" data-difficulty="hard">Difícil</button>
+      <button class="difficulty" data-difficulty="extreme">Extremo</button>
+    </div>
+
+    <button class="back" data-back="home">Voltar</button>
+  </section>
+
+  <section id="themes" class="screen">
+    <h2>Temas</h2>
+    <div class="theme-grid">
+      <button data-theme="chocolate">Chocolate com creme</button>
+      <button data-theme="dark">Escuro</button>
+      <button data-theme="light">Claro</button>
+      <button data-theme="blueberry">Mirtilo com chocolate</button>
+      <button data-theme="grape">Uva com chocolate</button>
+      <button data-theme="banana">Banana com chocolate</button>
+      <button data-theme="strawberry">Morango com chocolate</button>
+      <button data-theme="mint">Menta com chocolate</button>
+      <button data-theme="autumn">Outono</button>
+    </div>
+    <button class="back" data-back="home">Voltar</button>
+  </section>
+
+  <section id="settings" class="screen">
+    <h2>Configurações</h2>
+
+    <label for="timeLimit">Tempo da partida</label>
+    <select id="timeLimit">
+      <option value="5">5 minutos</option>
+      <option value="6">6 minutos</option>
+      <option value="7">7 minutos</option>
+      <option value="8">8 minutos</option>
+      <option value="9">9 minutos</option>
+      <option value="10" selected>10 minutos</option>
+      <option value="11">11 minutos</option>
+      <option value="12">12 minutos</option>
+      <option value="13">13 minutos</option>
+      <option value="14">14 minutos</option>
+      <option value="15">15 minutos</option>
+    </select>
+
+    <label for="boardSize">Tamanho do tabuleiro</label>
+    <select id="boardSize">
+      <option value="small">Pequeno</option>
+      <option value="medium" selected>Médio</option>
+      <option value="large">Grande</option>
+    </select>
+
+    <button class="back" data-back="home">Voltar</button>
+  </section>
+
+  <section id="music" class="screen">
+    <h2>Minha música</h2>
+    <p>Escolha um áudio do seu dispositivo.</p>
+    <input type="file" id="musicFile" accept="audio/*">
+    <audio id="audio" controls loop></audio>
+    <label for="volume">Volume</label>
+    <input type="range" id="volume" min="0" max="100" value="50">
+    <button id="removeMusic">Remover música</button>
+    <button class="back" data-back="home">Voltar</button>
+  </section>
+
+  <section id="achievements" class="screen">
+    <h2>Conquistas</h2>
+    <div id="achievementList"></div>
+    <button class="back" data-back="home">Voltar</button>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="game-top">
+      <div>
+        <h2 id="stageTitle">Fase 001</h2>
+        <p id="stageDescription">Sudoku clássico • Fácil</p>
+      </div>
+      <div class="timer" id="timer">10:00</div>
+    </div>
+
+    <div class="game-stats">
+      <span id="gamePoints">0 pontos</span>
+      <span id="mistakes">Erros: 0</span>
+    </div>
+
+    <div id="mathChallenge" class="math-challenge" hidden>
+      Selecione uma casa vazia para ver a operação.
+    </div>
+
+    <div id="board" aria-label="Tabuleiro de Sudoku"></div>
+
+    <p id="gameMessage" aria-live="polite">
+      Selecione uma casa vazia e escolha um número.
+    </p>
+
+    <div id="numberPad"></div>
+
+    <div class="game-actions">
+      <button id="eraseBtn">Apagar</button>
+      <button id="checkBtn" class="primary">Conferir</button>
+    </div>
+
+    <button id="restartBtn">Recomeçar partida</button>
+    <button id="exitBtn" class="back">Sair da partida</button>
+  </section>
+
+  <section id="result" class="screen">
+    <h2 id="resultTitle">Partida concluída!</h2>
+    <p id="resultDescription"></p>
+    <p id="resultPoints"></p>
+    <button id="nextBtn" class="primary">Próxima fase</button>
+    <button id="resultHomeBtn">Menu principal</button>
+  </section>
+</main>
+
+<footer>
+  <p>Evi Sudoku! · Versão Beta</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
